@@ -1,0 +1,94 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --font-sans: 'Outfit', sans-serif;
+  --font-display: 'Space Grotesk', sans-serif;
+
+  --color-background: hsl(0 0% 0%);
+  --color-foreground: hsl(0 0% 100%);
+  
+  --color-card: hsl(0 0% 2% / 0.95);
+  --color-card-foreground: hsl(0 0% 100%);
+  
+  --color-popover: hsl(0 0% 0%);
+  --color-popover-foreground: hsl(0 0% 100%);
+  
+  --color-primary: hsl(0 0% 100%);
+  --color-primary-foreground: hsl(0 0% 0%);
+  
+  --color-secondary: hsl(0 0% 5%);
+  --color-secondary-foreground: hsl(0 0% 100%);
+  
+  --color-muted: hsl(0 0% 10%);
+  --color-muted-foreground: hsl(0 0% 60%);
+  
+  --color-accent: hsl(0 0% 90%);
+  --color-accent-foreground: hsl(0 0% 0%);
+  
+  --color-destructive: hsl(0 0% 20%);
+  --color-destructive-foreground: hsl(0 0% 100%);
+  
+  --color-border: hsl(0 0% 10%);
+  --color-input: hsl(0 0% 10%);
+  --color-ring: hsl(0 0% 100%);
+
+  --radius-sm: 0px;
+  --radius-md: 0px;
+  --radius-lg: 0px;
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply font-sans antialiased bg-background text-foreground selection:bg-white selection:text-black;
+    position: relative;
+    overflow-x: hidden;
+  }
+}
+
+@layer utilities {
+  .bg-animate-dull {
+    background: linear-gradient(-45deg, #000000, #050505, #000000, #0a0a0a);
+    background-size: 400% 400%;
+    animation: gradient-dull 15s ease infinite;
+  }
+
+  @keyframes gradient-dull {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+  }
+
+  .glass {
+    @apply bg-black/40 backdrop-blur-md border border-white/5 shadow-lg;
+  }
+  
+  .glass-card {
+    @apply bg-zinc-950/80 backdrop-blur-xl border border-white/5 shadow-xl transition-all duration-300;
+  }
+  
+  .glass-card:hover {
+    @apply border-white/20 bg-black shadow-white/5 shadow-2xl;
+  }
+
+  .text-glow {
+    text-shadow: 0 0 10px rgba(255, 255, 255, 0.2);
+  }
+  
+  .nav-pill {
+    @apply bg-black backdrop-blur-xl border border-white/10 rounded-none px-6 py-2 shadow-2xl;
+  }
+
+  .btn-glow {
+    @apply relative overflow-hidden transition-all duration-300 border border-white/10;
+  }
+  
+  .btn-glow:hover {
+    @apply bg-white text-black border-white shadow-[0_0_15px_rgba(255,255,255,0.2)];
+  }
+}
